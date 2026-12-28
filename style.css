@@ -35,3 +35,8 @@ body{cursor:crosshair}.grain{position:fixed;inset:0;pointer-events:none;opacity:
 #nowplaying{position:fixed;bottom:18px;right:18px;z-index:45;background:#111;color:#efee32;border:0;padding:12px 18px;font:800 12px Archivo;letter-spacing:.15em;border-radius:999px;cursor:pointer;display:none}
 .bars{display:inline-flex;gap:3px;vertical-align:middle;margin-right:8px}.bars i{width:3px;height:12px;background:#efee32;animation:eq .5s infinite alternate}.bars i:nth-child(2){animation-delay:.15s}.bars i:nth-child(3){animation-delay:.3s}
 @keyframes eq{from{transform:scaleY(.3)}to{transform:scaleY(1.4)}}
+/* gate fix */
+#gate{padding:24px;text-align:center;overflow:hidden}
+#gate h1{font-size:clamp(56px,18vw,220px);max-width:100%;white-space:nowrap}
+#enter{max-width:calc(100vw - 48px);white-space:nowrap}
+@media(max-width:480px){#gate h1{font-size:19vw}#enter{padding:14px 36px;font-size:16px}}
