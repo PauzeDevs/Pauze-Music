@@ -1,0 +1,14 @@
+*{box-sizing:border-box}body{margin:0;background:#0a0a0b;color:#f5f2ea;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 6vw;position:sticky;top:0;background:rgba(10,10,11,.85);backdrop-filter:blur(10px)}
+.logo{font-weight:900;letter-spacing:.08em;color:#f5f2ea;text-decoration:none;font-size:20px}.logo span,h1 span{color:#fa2d48}
+nav a{color:#b8b3a7;text-decoration:none;margin-left:22px;font-weight:600}nav a:hover{color:#fff}
+main{padding:0 6vw 80px;max-width:1100px;margin:auto}
+.hero{padding:12vh 0 10vh}.kicker{color:#fa2d48;font-weight:800;letter-spacing:.22em;font-size:12px}
+h1{font-size:clamp(72px,16vw,180px);line-height:.9;margin:10px 0;letter-spacing:-.02em}
+.sub{font-size:clamp(18px,2.6vw,26px);color:#cfc9bb;max-width:640px;line-height:1.45}
+.btn{display:inline-block;background:#fa2d48;color:#fff;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:800;margin:18px 10px 0 0}
+.btn.ghost{background:transparent;border:1px solid #3a3a3e;color:#f5f2ea}
+section{padding:56px 0;border-top:1px solid #222}h2{font-size:34px;margin:0 0 18px}
+.card{background:#141416;border:1px solid #26262a;border-radius:20px;padding:24px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.card h3{margin:0;font-size:24px}.card p,.note,section p{color:#b8b3a7;line-height:1.6}
+audio{min-width:min(420px,100%)}footer{padding:28px 6vw;color:#777268;border-top:1px solid #222}
