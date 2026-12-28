@@ -40,3 +40,13 @@ body{cursor:crosshair}.grain{position:fixed;inset:0;pointer-events:none;opacity:
 #gate h1{font-size:clamp(56px,18vw,220px);max-width:100%;white-space:nowrap}
 #enter{max-width:calc(100vw - 48px);white-space:nowrap}
 @media(max-width:480px){#gate h1{font-size:19vw}#enter{padding:14px 36px;font-size:16px}}
+.beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.beats article{border:3px solid #111;padding:26px;background:#fff8;transition:transform .3s,box-shadow .3s}
+.beats article:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 #17376f}
+.beats span{font-family:Oswald;color:#e4332a;font-size:20px}.beats h3{font-family:Oswald;font-size:34px;margin:8px 0;color:#17376f}
+.beats p{color:#444;line-height:1.5}.beats a{font-weight:800;color:#111;text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px}
+.stats b{font-family:Oswald;font-size:clamp(64px,10vw,130px);display:block;color:#efee32;line-height:.9}
+.stats span{font-weight:800;letter-spacing:.18em;font-size:12px}
+.marquee.rev{background:#efee32;color:#111}.marquee.rev span{animation-direction:reverse}
+::selection{background:#efee32;color:#111}
