@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PAUZE — Official</title><meta name="description" content="Pauze. Punjabi hip-hop producer. Aggressive 808s, tumbi hooks. Collabs open.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,800;1,600&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css"></head><body><div class="grain"></div>
 <div id="gate"><p>PAUZE.WAV</p><h1>PAUZE</h1><button id="enter">ENTER</button><small>sound on recommended</small></div>
 <header><a class="logo" href="#top">PAUZE.</a><nav><a href="#beat">BEAT</a><a href="#story">STORY</a><a href="#collab">COLLAB</a><a class="ig" href="https://instagram.com/pauze.wav" target="_blank" rel="noopener">@PAUZE.WAV</a></nav></header>
 <main id="top">
@@ -23,9 +23,22 @@
 <p class="lead">Send your link, a reference track, deadline &amp; budget. Lease, exclusive, or custom.</p>
 <a class="btn yellow" href="mailto:evabuilds@muse.ai?subject=Collab%20with%20Pauze">EVABUILDS@MUSE.AI</a>
 <a class="btn outline" href="https://instagram.com/pauze.wav" target="_blank" rel="noopener">INSTAGRAM @PAUZE.WAV</a></section>
-</main><footer>© 2026 PAUZE · PAUZE.WAV · MADE LOUD IN LUCKNOW</footer>
+</main><button id="nowplaying"><span class="bars"><i></i><i></i><i></i></span>PAUZE — AGGRESSIVE 808 · 99 BPM</button><footer>© 2026 PAUZE · PAUZE.WAV · MADE LOUD IN LUCKNOW</footer>
 <script>
-document.getElementById('enter').onclick=()=>{document.getElementById('gate').classList.add('gone')};
+// ENTER starts the beat: synthesized 99 BPM loop (kick 1/7/15, claps 2&4, gliding 808, sparse pluck)
+let ctx,playing=false,timer;
+function tone(f0,f1,t,dur,type,g){const o=ctx.createOscillator(),v=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(f1,1),t+dur);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(v).connect(ctx.destination);o.start(t);o.stop(t+dur+.05)}
+function noise(t,dur,g,hp){const b=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ctx.createBufferSource();s.buffer=b;const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const v=ctx.createGain();v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f).connect(v).connect(ctx.destination);s.start(t)}
+function bar(t0){const spb=60/99,step=spb/4;
+ [0,6,14].forEach(s=>{tone(150,45,t0+s*step,.22,'sine',.9)});
+ [[0,55,55],[6,55,82.4],[10,82.4,98],[14,98,55]].forEach(([s,a,b])=>tone(a,b,t0+s*step,.55,'sine',.55));
+ [4,12].forEach(s=>{[0,.012,.024].forEach(o=>noise(t0+s*step+o,.14,.28,1200))});
+ [2,6,10,14].forEach(s=>noise(t0+s*step,.04,.05,7000));
+ [[0,440],[7,349.2],[11,329.6]].forEach(([s,f])=>tone(f,f,t0+s*step,.35,'triangle',.12));
+}
+function startBeat(){ctx=new (window.AudioContext||window.webkitAudioContext)();let next=ctx.currentTime+.1;const loop=()=>{while(next<ctx.currentTime+.3){bar(next);next+=4*60/99}};loop();timer=setInterval(loop,120);playing=true;document.getElementById('nowplaying').style.display='block'}
+document.getElementById('enter').onclick=()=>{document.getElementById('gate').classList.add('gone');startBeat()};
+document.getElementById('nowplaying').onclick=function(){if(playing){ctx.suspend();playing=false;this.style.opacity=.5}else{ctx.resume();playing=true;this.style.opacity=1}};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
 document.querySelectorAll('section,.chapters article').forEach(el=>io.observe(el));
 </script></body></html>

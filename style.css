@@ -25,3 +25,13 @@ section{padding:11vh 5vw;opacity:0;transform:translateY(36px);transition:.9s cub
 .formula li{border-bottom:2px solid #17376f33;padding:8px 0}
 footer{background:#111;color:#ece8dc;padding:26px 5vw;font-weight:800;letter-spacing:.1em;font-size:13px}
 @media(max-width:640px){nav a{margin-left:12px}nav a:not(.ig){display:none}}
+/* v3 motion */
+body{cursor:crosshair}.grain{position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:40;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mega{transition:letter-spacing .6s}.hero:hover .mega{letter-spacing:.02em}
+.outline-text{-webkit-text-stroke:2px #efee32;color:transparent}
+.btn{transition:transform .25s,box-shadow .25s}.btn:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #111}
+.chapters article{transition:background .3s,transform .3s}.chapters article:hover{background:#ffffff22;transform:translateX(10px)}
+.formula li{transition:padding-left .3s,color .3s}.formula li:hover{padding-left:24px;color:#e4332a}
+#nowplaying{position:fixed;bottom:18px;right:18px;z-index:45;background:#111;color:#efee32;border:0;padding:12px 18px;font:800 12px Archivo;letter-spacing:.15em;border-radius:999px;cursor:pointer;display:none}
+.bars{display:inline-flex;gap:3px;vertical-align:middle;margin-right:8px}.bars i{width:3px;height:12px;background:#efee32;animation:eq .5s infinite alternate}.bars i:nth-child(2){animation-delay:.15s}.bars i:nth-child(3){animation-delay:.3s}
+@keyframes eq{from{transform:scaleY(.3)}to{transform:scaleY(1.4)}}
